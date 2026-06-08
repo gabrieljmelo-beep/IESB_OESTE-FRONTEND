@@ -1,17 +1,14 @@
-import type { TaskStateModel } from './TaskStateModel'
+import type { TaskStateModel } from './TaskStateModel';
 
 export type TaskModel = {
-  id: string
+  id: string;
+  name: string;
+  duration: number;
 
-  name: string
+  startDate: number;
 
-  duration: number
+  completeDate: number | null;
+  interruptDate: number | null;
 
-  startDate: number
-
-  completeDate: number | null
-
-  interruptDate: number | null
-
-  type: keyof TaskStateModel['config']
-}
+  type: keyof TaskStateModel['config'];
+};

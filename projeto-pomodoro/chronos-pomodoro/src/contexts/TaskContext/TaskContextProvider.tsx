@@ -13,7 +13,7 @@ export function TaskContextProvider({
   const [state, setState] = useState(initialTaskState);
 
   useEffect(() => {
-    console.log('ESTADO ATUALIZADO:', state);
+    console.log(state);
   }, [state]);
 
   return (
