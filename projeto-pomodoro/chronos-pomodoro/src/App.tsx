@@ -1,19 +1,22 @@
-import { Heading } from './components/Heading'
+import { Container } from './components/Container'
+import { Logo } from './components/Logo'
+import { Menu } from './components/Menu'
+import { CountDown } from './components/CountDown'
 
 export function App() {
   return (
     <>
-      <Heading>
-        Olá Mundo 1
-      </Heading>
+      <Container>
+        <Logo />
+      </Container>
 
-      <Heading>
-        Olá Mundo 2
-      </Heading>
+      <Container>
+        <Menu />
+      </Container>
 
-      <Heading>
-        React é top
-      </Heading>
+      <Container>
+        <CountDown />
+      </Container>
     </>
   )
 }
