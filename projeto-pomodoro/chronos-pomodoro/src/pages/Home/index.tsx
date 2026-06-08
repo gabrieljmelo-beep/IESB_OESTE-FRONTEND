@@ -1,8 +1,7 @@
-import { Container } from '../../components/Container'
-import { CountDown } from '../../components/CountDown'
-import { MainForm } from '../../components/MainForm'
-
-import { MainTemplate } from '../../templates/MainTemplate'
+import { Container } from '../../components/Container';
+import { CountDown } from '../../components/CountDown';
+import { MainForm } from '../../components/MainForm';
+import { MainTemplate } from '../../templates/MainTemplate';
 
 export function Home() {
   return (
@@ -15,5 +14,5 @@ export function Home() {
         <MainForm />
       </Container>
     </MainTemplate>
-  )
+  );
 }
