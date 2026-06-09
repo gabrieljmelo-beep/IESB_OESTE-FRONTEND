@@ -14,13 +14,11 @@ export function Tips() {
         Foque por {state.config.workTime}min
       </span>
     ),
-
     shortBreakTime: (
       <span>
         Descanse por {state.config.shortBreakTime}min
       </span>
     ),
-
     longBreakTime: (
       <span>
         Descanso longo
@@ -34,13 +32,11 @@ export function Tips() {
         Próximo ciclo é de <b>{state.config.workTime}min</b>
       </span>
     ),
-
     shortBreakTime: (
       <span>
         Próximo descanso é de {state.config.shortBreakTime}min
       </span>
     ),
-
     longBreakTime: (
       <span>
         Próximo descanso será longo
