@@ -1,19 +1,20 @@
-import { TimerIcon } from 'lucide-react'
-import styles from './styles.module.css'
+import { TimerIcon } from 'lucide-react';
+import styles from './styles.module.css';
+import { RouterLink } from '../RouterLink';
 
 export function Logo() {
   return (
     <div className={styles.logo}>
-      <a
+      <RouterLink
         className={styles.logoLink}
-        href="#"
+        href='/'
       >
         <TimerIcon />
 
         <span>
           Chronos
         </span>
-      </a>
+      </RouterLink>
     </div>
-  )
+  );
 }

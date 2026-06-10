@@ -21,6 +21,10 @@ export function MainForm() {
   const taskNameInput =
     useRef<HTMLInputElement>(null);
 
+  const lastTaskName =
+    state.tasks[state.tasks.length - 1]?.name ||
+    '';
+
   const nextCycle = getNextCycle(
     state.currentCycle,
   );
@@ -29,7 +33,7 @@ export function MainForm() {
     getNextCycleType(nextCycle);
 
   function handleCreateNewTask(
-    event: React.FormEvent<HTMLFormElement>,
+    event: React.FormEvent,
   ) {
     event.preventDefault();
 
@@ -69,14 +73,20 @@ export function MainForm() {
   }
 
   return (
-    <form onSubmit={handleCreateNewTask}>
+    <form
+      onSubmit={handleCreateNewTask}
+      className='form'
+      action=''
+    >
       <div className='formRow'>
         <DefaultInput
-          id='task'
+          labelText='task'
+          id='meuInput'
           type='text'
           placeholder='Digite algo'
           ref={taskNameInput}
           disabled={!!state.activeTask}
+          defaultValue={lastTaskName}
         />
       </div>
 

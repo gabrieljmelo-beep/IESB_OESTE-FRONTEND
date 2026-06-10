@@ -62,6 +62,9 @@ export function TaskContextProvider({
       return;
     }
 
+    document.title =
+      `${state.formattedSecondsRemaining} - Chronos Pomodoro`;
+
     worker.postMessage(state);
   }, [worker, state]);
 
