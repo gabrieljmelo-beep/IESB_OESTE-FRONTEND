@@ -1,11 +1,14 @@
-import { useEffect, useReducer } from 'react';
+import { useEffect, useReducer, useRef } from 'react';
 
 import { TaskContext } from './TaskContext';
 import { initialTaskState } from './initialTaskState';
 import { taskReducer } from './taskReducer';
-import { TaskActionTypes } from './taskActions';
 
 import { TimerWorkerManager } from '../../workers/TimerWorkerManager';
+
+import { TaskActionTypes } from './TaskActions';
+
+import { loadBeep } from '../../utils/loadBeep';
 
 type TaskContextProviderProps = {
   children: React.ReactNode;
@@ -19,13 +22,23 @@ export function TaskContextProvider({
     initialTaskState,
   );
 
-  const worker = TimerWorkerManager.getInstance();
+  const playBeepRef = useRef<
+    ReturnType<typeof loadBeep> | null
+  >(null);
+
+  const worker =
+    TimerWorkerManager.getInstance();
 
   useEffect(() => {
     worker.onmessage(e => {
       const countDownSeconds = e.data;
 
       if (countDownSeconds <= 0) {
+        if (playBeepRef.current) {
+          playBeepRef.current();
+          playBeepRef.current = null;
+        }
+
         dispatch({
           type: TaskActionTypes.COMPLETE_TASK,
         });
@@ -35,7 +48,8 @@ export function TaskContextProvider({
         dispatch({
           type: TaskActionTypes.COUNT_DOWN,
           payload: {
-            secondsRemaining: countDownSeconds,
+            secondsRemaining:
+              countDownSeconds,
           },
         });
       }
@@ -50,6 +64,21 @@ export function TaskContextProvider({
 
     worker.postMessage(state);
   }, [worker, state]);
+
+  useEffect(() => {
+    if (!state.activeTask) {
+      playBeepRef.current = null;
+      return;
+    }
+
+    if (playBeepRef.current === null) {
+      const play = loadBeep();
+
+      playBeepRef.current = play;
+
+      play();
+    }
+  }, [state.activeTask]);
 
   return (
     <TaskContext.Provider
