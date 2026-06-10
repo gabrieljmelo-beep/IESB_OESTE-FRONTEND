@@ -8,9 +8,10 @@ import {
 import { useEffect } from 'react';
 
 import { Home } from '../../pages/Home';
+import { History } from '../../pages/History';
+import { Settings } from '../../pages/Settings';
 import { AboutPomodoro } from '../../pages/AboutPomodoro';
 import { NotFound } from '../../pages/NotFound';
-import { History } from '../../pages/History';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -29,14 +30,16 @@ export function MainRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path='/'
-          element={<Home />}
-        />
+        <Route path='/' element={<Home />} />
 
         <Route
           path='/history/'
           element={<History />}
+        />
+
+        <Route
+          path='/settings/'
+          element={<Settings />}
         />
 
         <Route

@@ -8,6 +8,8 @@ import {
   type TaskActionModel,
 } from './TaskActions';
 
+import { initialTaskState } from './initialTaskState';
+
 export function taskReducer(
   state: TaskStateModel,
   action: TaskActionModel,
@@ -101,7 +103,16 @@ export function taskReducer(
     }
 
     case TaskActionTypes.RESET_STATE: {
-      return state;
+      return { ...initialTaskState };
+    }
+
+    case TaskActionTypes.CHANGE_SETTINGS: {
+      return {
+        ...state,
+        config: {
+          ...action.payload,
+        },
+      };
     }
 
     default:
